@@ -1,0 +1,14 @@
+
+# yaml-language-server: $schema=../../src/engineering_incident_lab/scenario.schema.json
+id: py-001
+version: "1.0.0"
+description: "Investigate and fix intermittent order loss where purchases disappear under load."
+
+runtime:
+  profile: docker-compose
+  file: scenarios/py001/docker-compose.yml
+
+setup: python eil/cli.py start py001
+readiness: docker compose -f scenarios/py001/docker-compose.yml ps
+verification: uv run pytest tests/scenarios/test_py001_verifier.py -v -m integration
+reset: python eil/cli.py reset py001

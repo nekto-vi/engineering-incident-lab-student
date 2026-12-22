@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://engineering-incident-lab.local/schemas/scenario.schema.json",
+  "title": "Engineering Incident Lab scenario manifest",
+  "description": "Small contract for describing a bundled scenario and its lifecycle commands.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "version",
+    "description",
+    "runtime",
+    "setup",
+    "readiness",
+    "verification",
+    "reset"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "description": "Stable, lowercase scenario identifier."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Semantic version of this scenario manifest."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Short learner-facing summary of the incident."
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profile",
+        "file"
+      ],
+      "properties": {
+        "profile": {
+          "type": "string",
+          "enum": [
+            "docker-compose"
+          ],
+          "description": "Supported local runtime profile."
+        },
+        "file": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Runtime configuration path relative to the repository root."
+        }
+      }
+    },
+    "setup": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Documented command to prepare and start the scenario."
+    },
+    "readiness": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Documented command to check scenario readiness."
+    },
+    "verification": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Documented command to verify scenario behavior."
+    },
+    "reset": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Documented command to reset scenario state."
+    }
+  }
+}

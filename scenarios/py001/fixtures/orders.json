@@ -1,0 +1,12 @@
+[
+  {"order_id": "ORD-101", "user_id": "USR-1", "amount": 1500, "item": "Mechanical Keyboard"},
+  {"order_id": "ORD-102", "user_id": "USR-2", "amount": 3200, "item": "27-inch Monitor"},
+  {"order_id": "ORD-103", "user_id": "USR-1", "amount": 450,  "item": "USB-C Hub"},
+  {"order_id": "ORD-104", "user_id": "USR-3", "amount": 890,  "item": "Wireless Mouse"},
+  {"order_id": "ORD-105", "user_id": "USR-4", "amount": 5400, "item": "Standing Desk"},
+  {"order_id": "ORD-106", "user_id": "USR-2", "amount": 120,  "item": "Mouse Pad"},
+  {"order_id": "ORD-107", "user_id": "USR-5", "amount": 2100, "item": "Noise-Canceling Headphones"},
+  {"order_id": "ORD-108", "user_id": "USR-3", "amount": 750,  "item": "Webcam 1080p"},
+  {"order_id": "ORD-109", "user_id": "USR-1", "amount": 300,  "item": "Laptop Stand"},
+  {"order_id": "ORD-110", "user_id": "USR-5", "amount": 1800, "item": "External SSD 1TB"}
+]

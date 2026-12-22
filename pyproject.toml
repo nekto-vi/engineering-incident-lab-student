@@ -1,0 +1,49 @@
+[project]
+name = "engineering-incident-lab"
+version = "0.1.0"
+description = "A hands-on sandbox for practicing real debugging, recovery, and engineering judgment."
+readme = "README.md"
+authors = [
+    { name = "nekto-vi", email = "perova.violetta10@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "boto3>=1.44.10",
+    "jsonschema>=4.23.0",
+    "pyyaml>=6.0.2",
+]
+
+[project.scripts]
+engineering-incident-lab = "engineering_incident_lab:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-m 'not integration'"
+markers = [
+    "integration: marks tests as requiring external services like LocalStack/Docker",
+]
